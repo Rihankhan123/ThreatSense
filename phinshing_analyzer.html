@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThreatSense | URL &amp; Email Phishing Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="badge">ZERO-TRUST PHISHING INTELLIGENCE</div>
+      <h1>Threat<span>Sense</span> Analyzer</h1>
+    </header>
+
+    <div class="card">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabUrl" onclick="switchTab('url')">🔗 URL Scanner</button>
+        <button class="tab-btn" id="tabEmail" onclick="switchTab('email')">📧 Email / SMS Analyzer</button>
+      </div>
+
+      <!-- URL Panel -->
+      <div id="panelUrl" class="input-group">
+        <input type="text" id="urlInput" placeholder="Enter URL to inspect (e.g., https://www.youtupe.com or http://192.168.1.1/login)" />
+        <div class="actions">
+          <div class="sample-btns">
+            <button class="btn-secondary" onclick="loadSampleUrl('safe')">Load Safe Sample</button>
+            <button class="btn-secondary" onclick="loadSampleUrl('typo')">Load Typosquatting Sample</button>
+            <button class="btn-secondary" onclick="loadSampleUrl('phish')">Load Phishing Sample</button>
+          </div>
+          <button class="btn-primary" onclick="runUrlScan()">Scan URL</button>
+        </div>
+      </div>
+
+      <!-- Email Panel -->
+      <div id="panelEmail" class="input-group hidden">
+        <textarea id="emailInput" placeholder="Paste suspicious email or SMS message text here..."></textarea>
+        <div class="actions">
+          <div class="sample-btns">
+            <button class="btn-secondary" onclick="loadSampleEmail('safe')">Safe Message Sample</button>
+            <button class="btn-secondary" onclick="loadSampleEmail('phish')">Phishing Email Sample</button>
+          </div>
+          <button class="btn-primary" onclick="runEmailScan()">Analyze Message</button>
+        </div>
+      </div>
+
+      <!-- Result Box -->
+      <div class="result-box" id="resultBox">
+        <div class="score-header">
+          <div>
+            <span class="score-label">THREAT RISK SCORE</span>
+            <h2 id="scoreText">0 / 100</h2>
+          </div>
+          <span class="verdict-pill" id="verdictBadge">LOW RISK</span>
+        </div>
+
+        <div class="meter-bg">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+
+        <div class="meta-grid" id="metaGrid"></div>
+
+        <div class="indicators-header">
+          <h3>Detected Heuristic Indicators</h3>
+          <button class="btn-secondary" onclick="downloadReport()">⬇ Download JSON Report</button>
+        </div>
+        <ul class="indicators-list" id="indicatorsList"></ul>
+      </div>
+    </div>
+
+    <footer>
+      ThreatSense Analyzer • Heuristic &amp; Typosquatting Inspection Engine
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
